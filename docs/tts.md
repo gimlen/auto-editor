@@ -13,9 +13,9 @@ Set these environment variables to existing local files:
 PowerShell example:
 
 ```powershell
-$env:AUTOACTOR_VOXCPM2_CLI = "E:\\Tools\\voxcpm2-cli.exe"
-$env:AUTOACTOR_VOXCPM2_BASE_GGUF = "E:\\Models\\base.gguf"
-$env:AUTOACTOR_VOXCPM2_ACOUSTIC_GGUF = "E:\\Models\\acoustic.gguf"
+$env:AUTOACTOR_VOXCPM2_CLI = "E:\Tools\voxcpm2-cli.exe"
+$env:AUTOACTOR_VOXCPM2_BASE_GGUF = "E:\Models\base.gguf"
+$env:AUTOACTOR_VOXCPM2_ACOUSTIC_GGUF = "E:\Models\acoustic.gguf"
 ```
 
 ## Generate speech
