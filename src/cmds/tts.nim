@@ -68,6 +68,8 @@ proc parseFloatOption(value, option: string): float64 =
 proc main*(cArgs: seq[string]) =
   var text = ""
   var textFile = ""
+  var hasTextArgument = false
+  var hasTextFileArgument = false
   var reference = ""
   var output = ""
   var seed = 0
@@ -78,14 +80,16 @@ proc main*(cArgs: seq[string]) =
   var temperature = 1.0
 
   parseArgs(cArgs, ttsOptions,
-      "--text TEXT | --text-file FILE --output FILE [options]", "-"):
+      "(--text TEXT | --text-file FILE) --output FILE [options]", "-"):
     case expecting:
     of coNone:
       error &"Unexpected argument: {key}"
     of coTtsText:
       text = key
+      hasTextArgument = true
     of coTtsTextFile:
       textFile = key
+      hasTextFileArgument = true
     of coTtsReference:
       reference = key
     of coTtsOutput:
@@ -108,7 +112,7 @@ proc main*(cArgs: seq[string]) =
   if expecting != coNone:
     error &"{expectingKey} needs a value"
 
-  if (text.len > 0) == (textFile.len > 0):
+  if hasTextArgument == hasTextFileArgument:
     error "Provide exactly one of --text or --text-file"
 
   if textFile.len > 0:
