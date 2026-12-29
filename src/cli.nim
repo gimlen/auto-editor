@@ -385,7 +385,7 @@ const commands*: seq[CmdDef] = @[
       opts: whisperOptions),
 ] & (
   when defined(emscripten): @[] else: @[
-    CmdDef(name: "tts", help: "Generate speech with local VoxCPM2\\nUsage: --text TEXT | --text-file FILE --output FILE [options]",
+    CmdDef(name: "tts", help: "Generate speech with local VoxCPM2\nUsage: (--text TEXT | --text-file FILE) --output FILE [options]",
         opts: ttsOptions),
     CmdDef(name: "completion", help: "Generate completions for shells",
         opts: completionOptions, files: false),
