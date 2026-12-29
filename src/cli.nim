@@ -46,7 +46,9 @@ type CliOption* = enum
     coDn, coFaststart, coNoFaststart, coFragmented, coNoFragmented, coChapters,
     coNoChapters, coVcodec, coVideoBitrate, coCrf, coGop, coVprofile, coPreset, coPixFmt,
     coScale, coFont, coNoSeek, coNoPartialLossless, coAcodec, coLayout, coAudioBitrate,
-    coMixAudioStreams, coAudioNormalize, coOpen, coNoOpen, coKey, coShowVersion, coWebCodecs, coWhen
+    coMixAudioStreams, coAudioNormalize, coOpen, coNoOpen, coKey, coShowVersion, coWebCodecs, coWhen,
+    coTtsText, coTtsTextFile, coTtsReference, coTtsOutput, coTtsSeed,
+    coTtsSteps, coTtsTimesteps, coTtsCfg, coTtsTemperature
 
 type OptDef* = object
   names*: string
@@ -123,6 +125,27 @@ const whisperOptions*: seq[OptDef] = @[
   OptDef(names: "-t, --threshold", datum: coThreshold, metavar: "THRES",
     help: "The loudness (0-1) below which audio is treated as silence and " &
           "skipped, like the audio edit method (default 0.04)"),
+]
+
+const ttsOptions*: seq[OptDef] = @[
+  OptDef(names: "-t, --text", datum: coTtsText, metavar: "TEXT",
+    help: "Text to synthesize"),
+  OptDef(names: "--text-file", datum: coTtsTextFile, metavar: "FILE",
+    help: "Read text to synthesize from a UTF-8 text file"),
+  OptDef(names: "-r, --reference", datum: coTtsReference, metavar: "WAV",
+    help: "Optional reference WAV for voice conditioning"),
+  OptDef(names: "-o, --output", datum: coTtsOutput, metavar: "FILE",
+    help: "Write generated audio to a new WAV file (never overwrites)"),
+  OptDef(names: "--seed", datum: coTtsSeed, metavar: "N",
+    help: "Set the random seed"),
+  OptDef(names: "--steps", datum: coTtsSteps, metavar: "N",
+    help: "Number of generation steps (default 200)"),
+  OptDef(names: "--timesteps", datum: coTtsTimesteps, metavar: "N",
+    help: "Number of generation timesteps (default 10)"),
+  OptDef(names: "--cfg", datum: coTtsCfg, metavar: "NUM",
+    help: "Classifier-free guidance scale (default 2.0)"),
+  OptDef(names: "--temperature", datum: coTtsTemperature, metavar: "NUM",
+    help: "Sampling temperature (default 1.0)"),
 ]
 
 const infoOptions*: seq[OptDef] = @[
@@ -336,7 +359,7 @@ Apply audio normalizing (either ebu or peak). Applied right before rendering the
 ]
 
 const cliOptions =
-  whisperOptions & infoOptions & levelsOptions & subdumpOptions &
+  whisperOptions & ttsOptions & infoOptions & levelsOptions & subdumpOptions &
     completionOptions & mainOptions
 
 func `$`*(opt: CliOption): string {.raises: [].} =
@@ -362,6 +385,8 @@ const commands*: seq[CmdDef] = @[
       opts: whisperOptions),
 ] & (
   when defined(emscripten): @[] else: @[
+    CmdDef(name: "tts", help: "Generate speech with local VoxCPM2\nUsage: (--text TEXT | --text-file FILE) --output FILE [options]",
+        opts: ttsOptions),
     CmdDef(name: "completion", help: "Generate completions for shells",
         opts: completionOptions, files: false),
   ]

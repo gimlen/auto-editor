@@ -10,6 +10,7 @@ when defined(emscripten):
 else:
   import std/osproc
   import ./cmds/completion
+  import ./cmds/tts
   import ./media
   when defined(macosx) or defined(windows) or defined(linux):
     import std/tempfiles
